@@ -1,1 +1,5 @@
-<p>form-field works!</p>
+<label [attr.for]="fieldId()">{{ label() }} <span aria-hidden="true">*</span></label>
+<ng-content />
+@if (error()) {
+  <small role="alert">{{ error() }}</small>
+}

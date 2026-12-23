@@ -1,1 +1,36 @@
-<p>searchable-select works!</p>
+<button
+  type="button"
+  class="control trigger"
+  [id]="fieldId()"
+  [disabled]="isDisabled()"
+  [attr.aria-expanded]="isOpen()"
+  (click)="toggle()"
+>
+  <span [class.placeholder]="!value()">{{ value() || placeholder() }}</span>
+  <span aria-hidden="true">▾</span>
+</button>
+
+@if (isOpen()) {
+  <div class="panel">
+    <input
+      #search
+      class="control"
+      type="text"
+      placeholder="Cari..."
+      aria-label="Cari pilihan"
+      (input)="keyword.set(search.value)"
+      (keydown.enter)="$event.preventDefault()"
+    />
+    <ul>
+      @for (option of filteredOptions(); track option) {
+        <li>
+          <button type="button" [class.selected]="option === value()" (click)="select(option)">
+            {{ option }}
+          </button>
+        </li>
+      } @empty {
+        <li class="empty">Data tidak ditemukan</li>
+      }
+    </ul>
+  </div>
+}

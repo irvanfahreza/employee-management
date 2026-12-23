@@ -1,0 +1,38 @@
+.toasts {
+  position: fixed;
+  z-index: 100;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+}
+
+.toast {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  color: #fff;
+  background: var(--success);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  &[data-type='warning'] {
+    color: #422006;
+    background: #facc15;
+  }
+
+  &[data-type='danger'] {
+    background: var(--danger);
+  }
+}
+
+button {
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
