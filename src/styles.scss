@@ -1,1 +1,138 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --success: #15803d;
+  --danger: #dc2626;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #dbe2ea;
+  --surface: #fff;
+  --background: #f4f7fb;
+  --radius: 8px;
+  --shadow: 0 8px 24px rgb(15 23 42 / 12%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--background);
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  p {
+    margin: 4px 0 0;
+    color: var(--muted);
+  }
+}
+
+.card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.control {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  &:focus-visible {
+    border-color: var(--primary);
+    outline: 3px solid rgb(29 78 216 / 15%);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-small {
+  padding: 6px 10px;
+  font-size: 0.8125rem;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--primary);
+}
+
+.btn-outline {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.btn-warning {
+  color: #422006;
+  background: #facc15;
+}
+
+.btn-danger {
+  color: #fff;
+  background: var(--danger);
+}
+
+.badge {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e2e8f0;
+  border-radius: 999px;
+
+  &[data-status='Active'] {
+    color: #166534;
+    background: #dcfce7;
+  }
+
+  &[data-status='Probation'] {
+    color: #854d0e;
+    background: #fef9c3;
+  }
+}
