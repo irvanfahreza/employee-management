@@ -1,1 +1,11 @@
-<p>main-layout works!</p>
+<header>
+  <a class="brand" routerLink="/employees">EmployeeHub</a>
+  <div class="account">
+    <span>Halo, {{ username() }}</span>
+    <button type="button" class="btn btn-outline" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
