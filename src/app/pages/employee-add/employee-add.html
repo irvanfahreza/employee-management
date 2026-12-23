@@ -1,1 +1,86 @@
-<p>employee-add works!</p>
+<div class="page-header">
+  <div>
+    <h1>Add Employee</h1>
+    <p>Semua field wajib diisi.</p>
+  </div>
+</div>
+
+<form class="card" [formGroup]="form" (ngSubmit)="save()">
+  <div class="fields">
+    <app-form-field label="Username" fieldId="username" [error]="errorMessage('username')">
+      <input id="username" class="control" formControlName="username" />
+    </app-form-field>
+
+    <app-form-field label="Email" fieldId="email" [error]="errorMessage('email')">
+      <input id="email" class="control" type="email" formControlName="email" />
+    </app-form-field>
+
+    <app-form-field label="First Name" fieldId="firstName" [error]="errorMessage('firstName')">
+      <input id="firstName" class="control" formControlName="firstName" />
+    </app-form-field>
+
+    <app-form-field label="Last Name" fieldId="lastName" [error]="errorMessage('lastName')">
+      <input id="lastName" class="control" formControlName="lastName" />
+    </app-form-field>
+
+    <app-form-field label="Birth Date" fieldId="birthDate" [error]="errorMessage('birthDate')">
+      <input
+        id="birthDate"
+        class="control"
+        type="datetime-local"
+        formControlName="birthDate"
+        [max]="maxBirthDate"
+      />
+    </app-form-field>
+
+    <app-form-field
+      label="Basic Salary"
+      fieldId="basicSalary"
+      [error]="errorMessage('basicSalary')"
+    >
+      <input
+        id="basicSalary"
+        class="control"
+        inputmode="decimal"
+        placeholder="5000000"
+        formControlName="basicSalary"
+      />
+    </app-form-field>
+
+    <app-form-field label="Status" fieldId="status" [error]="errorMessage('status')">
+      <select id="status" class="control" formControlName="status">
+        <option value="" disabled>Pilih status</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </app-form-field>
+
+    <app-form-field label="Group" fieldId="group" [error]="errorMessage('group')">
+      <app-searchable-select
+        fieldId="group"
+        placeholder="Pilih group"
+        formControlName="group"
+        [options]="groups"
+      />
+    </app-form-field>
+
+    <app-form-field
+      label="Description"
+      fieldId="description"
+      [error]="errorMessage('description')"
+    >
+      <input
+        id="description"
+        class="control"
+        type="datetime-local"
+        formControlName="description"
+      />
+    </app-form-field>
+  </div>
+
+  <div class="form-actions">
+    <a class="btn btn-outline" routerLink="/employees">Cancel</a>
+    <button type="submit" class="btn btn-primary">Save</button>
+  </div>
+</form>
