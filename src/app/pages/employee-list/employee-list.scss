@@ -1,0 +1,125 @@
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+th button {
+  padding: 0;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: var(--primary-soft);
+}
+
+.actions,
+nav {
+  display: flex;
+  gap: 6px;
+}
+
+.empty {
+  padding: 40px;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  font-size: 0.875rem;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .control {
+    width: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  th {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    &:last-child {
+      display: none;
+    }
+  }
+
+  tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:not(.empty)::before {
+      content: attr(data-label);
+      color: var(--muted);
+      font-weight: 600;
+    }
+  }
+
+  .empty {
+    justify-content: center;
+  }
+
+  footer {
+    justify-content: center;
+  }
+}

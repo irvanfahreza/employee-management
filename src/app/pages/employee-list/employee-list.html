@@ -1,1 +1,147 @@
-<p>employee-list works!</p>
+<div class="page-header">
+  <div>
+    <h1>Employee List</h1>
+    <p>Kelola data seluruh karyawan.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/employees/add">+ Add Employee</a>
+</div>
+
+<section class="card filters">
+  <input
+    #keyword
+    class="control"
+    type="search"
+    placeholder="Cari username, nama, atau email"
+    aria-label="Kata kunci"
+    [value]="state.filter().keyword"
+    (input)="state.updateFilter({ keyword: keyword.value })"
+  />
+
+  <select
+    #status
+    class="control"
+    aria-label="Filter status"
+    (change)="state.updateFilter({ status: status.value })"
+  >
+    <option value="" [selected]="!state.filter().status">Semua status</option>
+    @for (item of statuses; track item) {
+      <option [value]="item" [selected]="item === state.filter().status">{{ item }}</option>
+    }
+  </select>
+
+  <select
+    #group
+    class="control"
+    aria-label="Filter group"
+    (change)="state.updateFilter({ group: group.value })"
+  >
+    <option value="" [selected]="!state.filter().group">Semua group</option>
+    @for (item of groups; track item) {
+      <option [value]="item" [selected]="item === state.filter().group">{{ item }}</option>
+    }
+  </select>
+
+  <button type="button" class="btn btn-outline" (click)="state.resetFilter()">Reset</button>
+</section>
+
+<section class="card">
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          @for (column of columns; track column.key) {
+            <th scope="col">
+              <button type="button" (click)="state.toggleSort(column.key)">
+                {{ column.label }} <span>{{ sortIcon(column.key) }}</span>
+              </button>
+            </th>
+          }
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (employee of state.pagedEmployees(); track employee.username) {
+          <tr>
+            <td data-label="Username">{{ employee.username }}</td>
+            <td data-label="Nama">{{ employee.firstName }} {{ employee.lastName }}</td>
+            <td data-label="Email">{{ employee.email }}</td>
+            <td data-label="Tanggal Lahir">{{ employee.birthDate | date: 'dd MMM yyyy' }}</td>
+            <td data-label="Gaji Pokok">{{ employee.basicSalary | rupiah }}</td>
+            <td data-label="Status">
+              <span class="badge" [attr.data-status]="employee.status">{{ employee.status }}</span>
+            </td>
+            <td data-label="Group">{{ employee.group }}</td>
+            <td data-label="Action">
+              <div class="actions">
+                <a
+                  class="btn btn-small btn-outline"
+                  [routerLink]="['/employees/detail', employee.username]"
+                  >Detail</a
+                >
+                <button type="button" class="btn btn-small btn-warning" (click)="edit(employee)">
+                  Edit
+                </button>
+                <button type="button" class="btn btn-small btn-danger" (click)="delete(employee)">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="empty" [attr.colspan]="columns.length + 1">Data tidak ditemukan.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <label>
+      Tampilkan
+      <select
+        #pageSize
+        class="control"
+        (change)="state.changePageSize(+pageSize.value)"
+      >
+        @for (size of pageSizes; track size) {
+          <option [value]="size" [selected]="size === state.pageSize()">{{ size }}</option>
+        }
+      </select>
+    </label>
+
+    <span>{{ firstItem() }}–{{ lastItem() }} dari {{ state.totalItems() }} data</span>
+
+    <nav aria-label="Navigasi halaman">
+      <button
+        type="button"
+        class="btn btn-small btn-outline"
+        aria-label="Halaman sebelumnya"
+        [disabled]="state.page() === 1"
+        (click)="state.goToPage(state.page() - 1)"
+      >
+        ‹
+      </button>
+      @for (page of visiblePages(); track page) {
+        <button
+          type="button"
+          class="btn btn-small"
+          [class.btn-primary]="page === state.page()"
+          [class.btn-outline]="page !== state.page()"
+          (click)="state.goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+      <button
+        type="button"
+        class="btn btn-small btn-outline"
+        aria-label="Halaman berikutnya"
+        [disabled]="state.page() === state.totalPages()"
+        (click)="state.goToPage(state.page() + 1)"
+      >
+        ›
+      </button>
+    </nav>
+  </footer>
+</section>
