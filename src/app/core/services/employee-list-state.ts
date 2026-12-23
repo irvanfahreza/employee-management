@@ -40,7 +40,6 @@ function compareBy(key: SortKey, a: Employee, b: Employee): number {
   return Number(left) - Number(right);
 }
 
-/** Menyimpan kondisi tabel di luar component agar tetap ada saat pindah halaman. */
 @Injectable({ providedIn: 'root' })
 export class EmployeeListState {
   private readonly employeeService = inject(EmployeeService);

@@ -1,16 +1,20 @@
+// Konsep: arsip kepegawaian. Kertas off-white, tinta gelap, satu warna aksen,
+// garis tipis tanpa bayangan, dan font monospace untuk data (tanggal, gaji, username).
+// Merah dan kuning sengaja tidak dipakai sebagai aksen karena khusus untuk Delete dan Edit.
 :root {
-  --primary: #0f766e;
-  --primary-soft: #e6f4f1;
-  --sidebar: #12312f;
-  --success: #15803d;
-  --danger: #dc2626;
-  --text: #1c2b2a;
-  --muted: #5f7270;
-  --border: #dde6e4;
+  --primary: #1f4e79;
+  --primary-soft: #eaf0f6;
+  --success: #2f7d4f;
+  --warning: #f2c230;
+  --danger: #c0392b;
+  --text: #1f2328;
+  --muted: #6b7078;
+  --border: #e3e1db;
   --surface: #fff;
-  --background: #f3f7f6;
-  --radius: 10px;
-  --shadow: 0 8px 24px rgb(18 49 47 / 14%);
+  --background: #f7f6f2;
+  --radius: 4px;
+  --shadow: 0 6px 20px rgb(31 35 40 / 12%);
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
 }
 
 *,
@@ -22,7 +26,8 @@
 body {
   margin: 0;
   color: var(--text);
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
   background: var(--background);
 }
 
@@ -35,22 +40,40 @@ select {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgb(15 118 110 / 40%);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
 h1 {
   margin: 0;
-  font-size: 1.625rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+// Label kecil berhuruf kapital, seperti judul kolom di formulir arsip.
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .page-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 
   p {
     margin: 4px 0 0;
@@ -62,20 +85,20 @@ h1 {
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius);
 }
 
 .control {
   width: 100%;
-  min-height: 44px;
-  padding: 8px 14px;
+  min-height: 40px;
+  padding: 8px 12px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid #cfccc4;
   border-radius: var(--radius);
 
   &:focus-visible {
     border-color: var(--primary);
-    outline: 3px solid rgb(15 118 110 / 18%);
+    outline: 2px solid var(--primary-soft);
   }
 }
 
@@ -84,66 +107,65 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
+  min-height: 40px;
+  padding: 8px 16px;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
   border-radius: var(--radius);
   cursor: pointer;
-  transition: filter 0.15s;
-
-  &:hover {
-    filter: brightness(0.94);
-  }
 
   &:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
   }
 }
 
 .btn-small {
-  padding: 7px 11px;
+  min-height: 32px;
+  padding: 4px 10px;
   font-size: 0.8125rem;
 }
 
 .btn-primary {
   color: #fff;
   background: var(--primary);
+
+  &:hover:not(:disabled) {
+    background: #173d60;
+  }
 }
 
 .btn-outline {
   color: var(--text);
   background: var(--surface);
-  border-color: var(--border);
+  border-color: #cfccc4;
+
+  &:hover:not(:disabled) {
+    border-color: var(--text);
+  }
 }
 
-.btn-warning {
-  color: #854d0e;
-  background: #fef08a;
-}
+// Status ditampilkan sebagai titik warna dan teks, bukan badge berwarna.
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
 
-.btn-danger {
-  color: #b91c1c;
-  background: #fee2e2;
-}
-
-.badge {
-  display: inline-block;
-  padding: 4px 12px;
-  color: #475569;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: #e2e8f0;
-  border-radius: 999px;
-
-  &[data-status='Active'] {
-    color: #166534;
-    background: #dcfce7;
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #a3a7ad;
+    border-radius: 50%;
   }
 
-  &[data-status='Probation'] {
-    color: #854d0e;
-    background: #fef9c3;
+  &[data-status='Active']::before {
+    background: var(--success);
+  }
+
+  &[data-status='Probation']::before {
+    background: var(--warning);
   }
 }

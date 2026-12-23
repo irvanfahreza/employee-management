@@ -1,13 +1,17 @@
+// Kotak inisial seperti foto pada kartu pegawai.
+// Ukuran bisa diubah dari component pemakai lewat --avatar-size.
 :host {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: var(--avatar-size, 36px);
-  height: var(--avatar-size, 36px);
+  width: var(--avatar-size, 40px);
+  height: var(--avatar-size, 40px);
   color: var(--primary);
-  font-size: calc(var(--avatar-size, 36px) * 0.38);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: calc(var(--avatar-size, 40px) * 0.36);
+  font-weight: 500;
   background: var(--primary-soft);
-  border-radius: 50%;
+  border: 1px solid #cdd9e5;
+  border-radius: var(--radius);
 }

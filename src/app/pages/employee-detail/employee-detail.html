@@ -1,31 +1,64 @@
 <div class="page-header">
-  <h1>Employee Detail</h1>
+  <div>
+    <h1>Employee Detail</h1>
+    <p>Data lengkap karyawan.</p>
+  </div>
 </div>
 
-<section class="card">
-  @if (employee(); as employee) {
-    <div class="profile">
+@if (employee(); as employee) {
+  <article class="id-card">
+    <header>
+      <span>Kartu Pegawai</span>
+      <span>Employee Management</span>
+    </header>
+
+    <div class="identity">
       <app-avatar [name]="employee.firstName + ' ' + employee.lastName" />
       <div>
         <h2>{{ employee.firstName }} {{ employee.lastName }}</h2>
-        <p>{{ employee.group }}</p>
+        <p class="mono">&#64;{{ employee.username }}</p>
+        <span class="status" [attr.data-status]="employee.status">{{ employee.status }}</span>
       </div>
-      <span class="badge" [attr.data-status]="employee.status">{{ employee.status }}</span>
     </div>
 
     <dl>
-      <div><dt>Username</dt><dd>{{ employee.username }}</dd></div>
-      <div><dt>Email</dt><dd>{{ employee.email }}</dd></div>
-      <div><dt>First Name</dt><dd>{{ employee.firstName }}</dd></div>
-      <div><dt>Last Name</dt><dd>{{ employee.lastName }}</dd></div>
-      <div><dt>Birth Date</dt><dd>{{ employee.birthDate | date: 'dd MMMM yyyy, HH:mm' }}</dd></div>
-      <div><dt>Basic Salary</dt><dd>{{ employee.basicSalary | rupiah }}</dd></div>
-      <div><dt>Group</dt><dd>{{ employee.group }}</dd></div>
-      <div><dt>Description</dt><dd>{{ employee.description | date: 'dd MMMM yyyy, HH:mm' }}</dd></div>
+      <div>
+        <dt class="eyebrow">First Name</dt>
+        <dd>{{ employee.firstName }}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Last Name</dt>
+        <dd>{{ employee.lastName }}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Email</dt>
+        <dd>{{ employee.email }}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Group</dt>
+        <dd>{{ employee.group }}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Birth Date</dt>
+        <dd class="mono">{{ employee.birthDate | date: 'dd MMMM yyyy, HH:mm' }}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Basic Salary</dt>
+        <dd class="mono">{{ employee.basicSalary | rupiah }}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow">Description</dt>
+        <dd class="mono">{{ employee.description | date: 'dd MMMM yyyy, HH:mm' }}</dd>
+      </div>
     </dl>
-  } @else {
-    <p>Employee tidak ditemukan.</p>
-  }
 
-  <a class="btn btn-primary" routerLink="/employees">OK</a>
-</section>
+    <footer>
+      <a class="btn btn-primary" routerLink="/employees">OK</a>
+    </footer>
+  </article>
+} @else {
+  <section class="card not-found">
+    <p>Employee tidak ditemukan.</p>
+    <a class="btn btn-primary" routerLink="/employees">OK</a>
+  </section>
+}

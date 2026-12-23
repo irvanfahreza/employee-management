@@ -1,50 +1,53 @@
-:host {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  min-height: 100dvh;
+header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: var(--surface);
+  border-top: 3px solid var(--primary);
+  border-bottom: 1px solid var(--border);
 }
 
-aside {
-  position: sticky;
-  top: 0;
+.bar,
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+.bar {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 32px;
-  height: 100dvh;
-  padding: 24px 16px;
-  color: #d5e5e2;
-  background: var(--sidebar);
+  min-height: 60px;
 }
 
 .brand {
-  padding: 0 12px;
-  color: #fff;
-  font-size: 1.25rem;
+  color: var(--text);
   font-weight: 700;
   text-decoration: none;
 }
 
 nav {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  align-self: stretch;
+  gap: 24px;
 
   a {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 11px 12px;
-    color: inherit;
-    font-weight: 600;
+    color: var(--muted);
+    font-weight: 500;
     text-decoration: none;
-    border-radius: var(--radius);
+    // Garis bawah transparan supaya teks tidak bergeser saat menu aktif.
+    border-bottom: 2px solid transparent;
 
     &:hover {
-      background: rgb(255 255 255 / 8%);
+      color: var(--text);
     }
 
     &.active {
-      color: #fff;
-      background: var(--primary);
+      color: var(--primary);
+      border-bottom-color: var(--primary);
     }
   }
 }
@@ -52,74 +55,33 @@ nav {
 .account {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: auto;
-  padding: 0 4px;
-
-  span {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  button {
-    display: inline-flex;
-    padding: 8px;
-    background: none;
-    border: 0;
-    border-radius: var(--radius);
-    cursor: pointer;
-
-    &:hover {
-      background: rgb(255 255 255 / 12%);
-    }
-  }
+  gap: 12px;
+  margin-left: auto;
+  color: var(--muted);
 }
 
 main {
-  width: 100%;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 32px clamp(16px, 3vw, 40px);
+  padding-block: 32px 48px;
 }
 
-@media (max-width: 900px) {
-  :host {
-    grid-template-rows: auto 1fr;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  aside {
-    z-index: 20;
-    flex-flow: row wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: auto;
-    padding: 12px 16px;
-  }
-
-  .brand {
-    padding: 0;
-  }
-
-  .account {
-    margin: 0;
+// Di layar kecil, menu turun ke baris kedua.
+@media (max-width: 720px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-top: 12px;
   }
 
   nav {
     order: 1;
-    grid-template-columns: 1fr 1fr;
     width: 100%;
 
     a {
-      justify-content: center;
-      padding: 9px;
-      font-size: 0.875rem;
+      padding: 12px 0;
     }
   }
 
   main {
-    padding-block: 20px;
+    padding-block: 20px 32px;
   }
 }

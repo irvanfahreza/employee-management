@@ -1,18 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/services/auth-service';
-import { Avatar } from '../../shared/components/avatar/avatar';
-import { Icon, IconName } from '../../shared/components/icon/icon';
 
 interface MenuItem {
   label: string;
   path: string;
-  icon: IconName;
 }
 
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, Avatar, Icon],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.scss',
 })
@@ -23,8 +20,8 @@ export class MainLayout {
   protected readonly username = computed(() => this.authService.username() ?? '');
 
   protected readonly menuItems: MenuItem[] = [
-    { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
-    { label: 'Employee List', path: '/employees', icon: 'users' },
+    { label: 'Dashboard', path: '/dashboard' },
+    { label: 'Employee List', path: '/employees' },
   ];
 
   protected logout(): void {

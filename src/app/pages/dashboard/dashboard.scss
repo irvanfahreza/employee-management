@@ -1,62 +1,40 @@
-.summaries {
+.overview {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
+  grid-template-columns: auto 1fr;
+  gap: 48px;
   margin-bottom: 20px;
 }
 
-.summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-
-  p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-
-  strong {
-    font-size: 1.75rem;
-    line-height: 1.2;
-  }
+.total {
+  margin: 4px 0 0;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1;
 }
 
-.summary-icon {
+.composition {
   display: grid;
-  width: 48px;
-  height: 48px;
-  color: var(--primary);
-  font-size: 1.125rem;
-  place-items: center;
-  background: var(--primary-soft);
-  border-radius: 12px;
-
-  &[data-status='Active'] {
-    color: #166534;
-    background: #dcfce7;
-  }
-
-  &[data-status='Probation'] {
-    color: #854d0e;
-    background: #fef9c3;
-  }
-
-  &[data-status='Inactive'] {
-    color: #475569;
-    background: #e2e8f0;
-  }
+  gap: 12px;
 }
 
-h2 {
-  margin: 0;
-  font-size: 1.125rem;
-}
+.stacked-bar {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  background: var(--border);
+  border-radius: 2px;
 
-.hint {
-  margin: 4px 0 16px;
-  color: var(--muted);
-  font-size: 0.875rem;
+  span {
+    background: #a3a7ad;
+
+    &[data-status='Active'] {
+      background: var(--success);
+    }
+
+    &[data-status='Probation'] {
+      background: var(--warning);
+    }
+  }
 }
 
 ul {
@@ -65,9 +43,45 @@ ul {
   list-style: none;
 }
 
-li button {
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .mono {
+    color: var(--muted);
+  }
+}
+
+.section-title {
+  margin-bottom: 12px;
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+}
+
+.groups li + li {
+  border-top: 1px solid var(--border);
+}
+
+.groups button {
   display: grid;
-  grid-template-columns: 180px 1fr 32px;
+  grid-template-columns: 200px 1fr 40px;
   align-items: center;
   gap: 16px;
   width: 100%;
@@ -75,34 +89,36 @@ li button {
   text-align: left;
   background: none;
   border: 0;
-  border-radius: var(--radius);
   cursor: pointer;
 
   &:hover {
     background: var(--primary-soft);
   }
 
-  strong {
+  .mono {
     text-align: right;
   }
 }
 
 .bar {
-  height: 10px;
-  overflow: hidden;
+  height: 8px;
   background: var(--background);
-  border-radius: 999px;
 
   span {
     display: block;
     height: 100%;
     background: var(--primary);
-    border-radius: inherit;
   }
 }
 
-@media (max-width: 640px) {
-  li button {
+@media (max-width: 720px) {
+  .overview {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  // Bar turun ke bawah nama group.
+  .groups button {
     grid-template-columns: 1fr auto;
     gap: 8px 16px;
   }

@@ -4,7 +4,6 @@ import { RouterLink } from '@angular/router';
 import { Employee, EMPLOYEE_GROUPS, EMPLOYEE_STATUSES } from '../../core/models/employee';
 import { EmployeeListState, SortKey } from '../../core/services/employee-list-state';
 import { ToastService } from '../../core/services/toast-service';
-import { Avatar } from '../../shared/components/avatar/avatar';
 import { Icon } from '../../shared/components/icon/icon';
 import { RupiahPipe } from '../../shared/pipes/rupiah-pipe';
 
@@ -12,7 +11,7 @@ const MAX_VISIBLE_PAGES = 5;
 
 @Component({
   selector: 'app-employee-list',
-  imports: [DatePipe, RouterLink, RupiahPipe, Avatar, Icon],
+  imports: [DatePipe, RouterLink, RupiahPipe, Icon],
   templateUrl: './employee-list.html',
   styleUrl: './employee-list.scss',
 })

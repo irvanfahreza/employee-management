@@ -4,23 +4,27 @@
   top: 16px;
   right: 16px;
   display: grid;
-  gap: 10px;
+  gap: 8px;
   width: min(360px, calc(100vw - 32px));
 }
 
+// Warna sesuai soal: edit kuning, delete merah. Simpan berhasil hijau.
 .toast {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 12px 16px;
   color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
   background: var(--success);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 
   &[data-type='warning'] {
-    color: #422006;
-    background: #facc15;
+    color: #3d2e00;
+    background: var(--warning);
   }
 
   &[data-type='danger'] {

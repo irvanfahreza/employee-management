@@ -9,7 +9,7 @@
   </a>
 </div>
 
-<section class="card filters">
+<section class="card filters" aria-label="Pencarian">
   <input
     #keyword
     class="control"
@@ -47,13 +47,13 @@
   <button type="button" class="btn btn-outline" (click)="state.resetFilter()">Reset</button>
 </section>
 
-<section class="card">
+<section class="card table-card">
   <div class="table-wrapper">
     <table>
       <thead>
         <tr>
           @for (column of columns; track column.key) {
-            <th scope="col">
+            <th scope="col" [class.number]="column.key === 'basicSalary'">
               <button type="button" (click)="state.toggleSort(column.key)">
                 {{ column.label }} <span>{{ sortIcon(column.key) }}</span>
               </button>
@@ -64,27 +64,24 @@
       </thead>
       <tbody>
         @for (employee of state.pagedEmployees(); track employee.username) {
-                    <tr>
-            <td data-label="Username">{{ employee.username }}</td>
+          <tr>
+            <td data-label="Username" class="mono">{{ employee.username }}</td>
             <td data-label="Nama">
-              <div class="person">
-                <app-avatar [name]="employee.firstName + ' ' + employee.lastName" />
-                <div>
-                  <strong>{{ employee.firstName }} {{ employee.lastName }}</strong>
-                  <small>{{ employee.email }}</small>
-                </div>
-              </div>
+              <strong>{{ employee.firstName }} {{ employee.lastName }}</strong>
+              <small>{{ employee.email }}</small>
             </td>
-            <td data-label="Tanggal Lahir">{{ employee.birthDate | date: 'dd MMM yyyy' }}</td>
-            <td data-label="Gaji Pokok">{{ employee.basicSalary | rupiah }}</td>
+            <td data-label="Tanggal Lahir" class="mono">
+              {{ employee.birthDate | date: 'dd-MM-yyyy' }}
+            </td>
+            <td data-label="Gaji Pokok" class="mono number">{{ employee.basicSalary | rupiah }}</td>
             <td data-label="Status">
-              <span class="badge" [attr.data-status]="employee.status">{{ employee.status }}</span>
+              <span class="status" [attr.data-status]="employee.status">{{ employee.status }}</span>
             </td>
             <td data-label="Group">{{ employee.group }}</td>
             <td data-label="Action">
               <div class="actions">
                 <a
-                  class="btn btn-small btn-outline"
+                  class="icon-button"
                   title="Detail"
                   [attr.aria-label]="'Detail ' + employee.username"
                   [routerLink]="['/employees/detail', employee.username]"
@@ -93,7 +90,7 @@
                 </a>
                 <button
                   type="button"
-                  class="btn btn-small btn-warning"
+                  class="icon-button edit"
                   title="Edit"
                   [attr.aria-label]="'Edit ' + employee.username"
                   (click)="edit(employee)"
@@ -102,7 +99,7 @@
                 </button>
                 <button
                   type="button"
-                  class="btn btn-small btn-danger"
+                  class="icon-button delete"
                   title="Delete"
                   [attr.aria-label]="'Delete ' + employee.username"
                   (click)="delete(employee)"
@@ -135,7 +132,10 @@
       </select>
     </label>
 
-    <span>{{ firstItem() }}–{{ lastItem() }} dari {{ state.totalItems() }} data</span>
+    <span class="summary">
+      <span class="mono">{{ firstItem() }}–{{ lastItem() }}</span> dari
+      <span class="mono">{{ state.totalItems() }}</span> data
+    </span>
 
     <nav aria-label="Navigasi halaman">
       <button
@@ -153,6 +153,7 @@
           class="btn btn-small"
           [class.btn-primary]="page === state.page()"
           [class.btn-outline]="page !== state.page()"
+          [attr.aria-current]="page === state.page() ? 'page' : null"
           (click)="state.goToPage(page)"
         >
           {{ page }}

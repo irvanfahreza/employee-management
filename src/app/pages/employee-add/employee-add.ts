@@ -17,7 +17,6 @@ const USERNAME_PATTERN = /^[a-zA-Z0-9_]+$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SALARY_PATTERN = /^\d+(\.\d{1,2})?$/;
 
-/** Mengubah Date ke format input datetime-local (yyyy-MM-ddTHH:mm) waktu lokal. */
 function toDateTimeInputValue(date: Date): string {
   const localTime = date.getTime() - date.getTimezoneOffset() * 60_000;
   return new Date(localTime).toISOString().slice(0, 16);

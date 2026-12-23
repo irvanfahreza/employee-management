@@ -2,7 +2,6 @@ import { Component, computed, input } from '@angular/core';
 
 const MAX_INITIALS = 2;
 
-/** Lingkaran berisi inisial nama. Contoh: "Andi Pratama" menjadi "AP". */
 @Component({
   selector: 'app-avatar',
   templateUrl: './avatar.html',
