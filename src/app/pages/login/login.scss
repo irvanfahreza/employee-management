@@ -1,0 +1,30 @@
+main {
+  display: grid;
+  min-height: 100dvh;
+  padding: 16px;
+  place-items: center;
+  background: linear-gradient(135deg, #1e3a8a, #0f766e);
+}
+
+form {
+  display: grid;
+  gap: 18px;
+  width: min(400px, 100%);
+}
+
+h1 {
+  color: var(--primary);
+}
+
+p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.alert {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--danger);
+  background: #fee2e2;
+  border-radius: var(--radius);
+}
