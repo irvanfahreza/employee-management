@@ -5,7 +5,11 @@
 <section class="card">
   @if (employee(); as employee) {
     <div class="profile">
-      <h2>{{ employee.firstName }} {{ employee.lastName }}</h2>
+      <app-avatar [name]="employee.firstName + ' ' + employee.lastName" />
+      <div>
+        <h2>{{ employee.firstName }} {{ employee.lastName }}</h2>
+        <p>{{ employee.group }}</p>
+      </div>
       <span class="badge" [attr.data-status]="employee.status">{{ employee.status }}</span>
     </div>
 

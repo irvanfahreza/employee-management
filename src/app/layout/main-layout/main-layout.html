@@ -1,10 +1,23 @@
-<header>
-  <a class="brand" routerLink="/employees">EmployeeHub</a>
+<aside>
+  <a class="brand" routerLink="/dashboard">EmployeeHub</a>
+
+  <nav aria-label="Menu utama">
+    @for (item of menuItems; track item.path) {
+      <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <app-icon [name]="item.icon" />
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+
   <div class="account">
-    <span>Halo, {{ username() }}</span>
-    <button type="button" class="btn btn-outline" (click)="logout()">Logout</button>
+    <app-avatar [name]="username()" />
+    <span>{{ username() }}</span>
+    <button type="button" aria-label="Logout" title="Logout" (click)="logout()">
+      <app-icon name="logout" />
+    </button>
   </div>
-</header>
+</aside>
 
 <main>
   <router-outlet />

@@ -3,7 +3,10 @@
     <h1>Employee List</h1>
     <p>Kelola data seluruh karyawan.</p>
   </div>
-  <a class="btn btn-primary" routerLink="/employees/add">+ Add Employee</a>
+  <a class="btn btn-primary" routerLink="/employees/add">
+    <app-icon name="plus" />
+    Add Employee
+  </a>
 </div>
 
 <section class="card filters">
@@ -61,10 +64,17 @@
       </thead>
       <tbody>
         @for (employee of state.pagedEmployees(); track employee.username) {
-          <tr>
+                    <tr>
             <td data-label="Username">{{ employee.username }}</td>
-            <td data-label="Nama">{{ employee.firstName }} {{ employee.lastName }}</td>
-            <td data-label="Email">{{ employee.email }}</td>
+            <td data-label="Nama">
+              <div class="person">
+                <app-avatar [name]="employee.firstName + ' ' + employee.lastName" />
+                <div>
+                  <strong>{{ employee.firstName }} {{ employee.lastName }}</strong>
+                  <small>{{ employee.email }}</small>
+                </div>
+              </div>
+            </td>
             <td data-label="Tanggal Lahir">{{ employee.birthDate | date: 'dd MMM yyyy' }}</td>
             <td data-label="Gaji Pokok">{{ employee.basicSalary | rupiah }}</td>
             <td data-label="Status">
@@ -75,14 +85,29 @@
               <div class="actions">
                 <a
                   class="btn btn-small btn-outline"
+                  title="Detail"
+                  [attr.aria-label]="'Detail ' + employee.username"
                   [routerLink]="['/employees/detail', employee.username]"
-                  >Detail</a
                 >
-                <button type="button" class="btn btn-small btn-warning" (click)="edit(employee)">
-                  Edit
+                  <app-icon name="view" />
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-small btn-warning"
+                  title="Edit"
+                  [attr.aria-label]="'Edit ' + employee.username"
+                  (click)="edit(employee)"
+                >
+                  <app-icon name="edit" />
                 </button>
-                <button type="button" class="btn btn-small btn-danger" (click)="delete(employee)">
-                  Delete
+                <button
+                  type="button"
+                  class="btn btn-small btn-danger"
+                  title="Delete"
+                  [attr.aria-label]="'Delete ' + employee.username"
+                  (click)="delete(employee)"
+                >
+                  <app-icon name="delete" />
                 </button>
               </div>
             </td>

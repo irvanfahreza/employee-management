@@ -37,7 +37,7 @@ export class Login {
 
     const { username, password } = this.form.getRawValue();
     if (this.authService.login(username, password)) {
-      this.router.navigate(['/employees']);
+      this.router.navigate(['/dashboard']);
     } else {
       this.isLoginFailed.set(true);
     }

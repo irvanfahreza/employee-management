@@ -1,0 +1,46 @@
+<div class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Ringkasan data karyawan saat ini.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/employees">Lihat Employee List</a>
+</div>
+
+<section class="summaries" aria-label="Ringkasan status">
+  <article class="card summary">
+    <span class="summary-icon"><app-icon name="users" /></span>
+    <div>
+      <p>Total Employee</p>
+      <strong>{{ totalEmployees() }}</strong>
+    </div>
+  </article>
+
+  @for (item of statusSummaries(); track item.status) {
+    <article class="card summary">
+      <span class="summary-icon" [attr.data-status]="item.status">
+        <app-icon [name]="item.icon" />
+      </span>
+      <div>
+        <p>{{ item.status }}</p>
+        <strong>{{ item.total }}</strong>
+      </div>
+    </article>
+  }
+</section>
+
+<section class="card">
+  <h2>Employee per Group</h2>
+  <p class="hint">Klik salah satu group untuk melihat daftar karyawannya.</p>
+
+  <ul>
+    @for (item of groupSummaries(); track item.group) {
+      <li>
+        <button type="button" (click)="openGroup(item.group)">
+          <span>{{ item.group }}</span>
+          <span class="bar"><span [style.width.%]="item.barWidth"></span></span>
+          <strong>{{ item.total }}</strong>
+        </button>
+      </li>
+    }
+  </ul>
+</section>

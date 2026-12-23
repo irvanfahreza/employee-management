@@ -1,30 +1,125 @@
-header {
+:host {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+aside {
   position: sticky;
-  z-index: 20;
   top: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px clamp(16px, 4vw, 40px);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  flex-direction: column;
+  gap: 32px;
+  height: 100dvh;
+  padding: 24px 16px;
+  color: #d5e5e2;
+  background: var(--sidebar);
 }
 
 .brand {
-  color: var(--primary);
+  padding: 0 12px;
+  color: #fff;
   font-size: 1.25rem;
   font-weight: 700;
   text-decoration: none;
 }
 
+nav {
+  display: grid;
+  gap: 6px;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius);
+
+    &:hover {
+      background: rgb(255 255 255 / 8%);
+    }
+
+    &.active {
+      color: #fff;
+      background: var(--primary);
+    }
+  }
+}
+
 .account {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  margin-top: auto;
+  padding: 0 4px;
+
+  span {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  button {
+    display: inline-flex;
+    padding: 8px;
+    background: none;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+    }
+  }
 }
 
 main {
-  max-width: 1280px;
+  width: 100%;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 24px clamp(16px, 4vw, 40px);
+  padding: 32px clamp(16px, 3vw, 40px);
+}
+
+@media (max-width: 900px) {
+  :host {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  aside {
+    z-index: 20;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+    padding: 12px 16px;
+  }
+
+  .brand {
+    padding: 0;
+  }
+
+  .account {
+    margin: 0;
+  }
+
+  nav {
+    order: 1;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+
+    a {
+      justify-content: center;
+      padding: 9px;
+      font-size: 0.875rem;
+    }
+  }
+
+  main {
+    padding-block: 20px;
+  }
 }

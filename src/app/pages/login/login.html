@@ -1,28 +1,38 @@
 <main>
-  <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <section class="intro">
+    <strong>EmployeeHub</strong>
     <div>
-      <h1>EmployeeHub</h1>
-      <p>Masuk untuk mengelola data karyawan.</p>
+      <h2>Semua data karyawan dalam satu tempat.</h2>
+      <p>Cari, lihat, dan tambahkan data karyawan dengan mudah.</p>
     </div>
+  </section>
 
-    @if (isLoginFailed()) {
-      <p class="alert" role="alert">Username atau password salah.</p>
-    }
+  <section class="form-panel">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div>
+        <h1>Selamat datang</h1>
+        <p>Masuk untuk mengelola data karyawan.</p>
+      </div>
 
-    <app-form-field label="Username" fieldId="username" [error]="errorMessage('username')">
-      <input id="username" class="control" formControlName="username" autocomplete="username" />
-    </app-form-field>
+      @if (isLoginFailed()) {
+        <p class="alert" role="alert">Username atau password salah.</p>
+      }
 
-    <app-form-field label="Password" fieldId="password" [error]="errorMessage('password')">
-      <input
-        id="password"
-        class="control"
-        type="password"
-        formControlName="password"
-        autocomplete="current-password"
-      />
-    </app-form-field>
+      <app-form-field label="Username" fieldId="username" [error]="errorMessage('username')">
+        <input id="username" class="control" formControlName="username" autocomplete="username" />
+      </app-form-field>
 
-    <button type="submit" class="btn btn-primary">Login</button>
-  </form>
+      <app-form-field label="Password" fieldId="password" [error]="errorMessage('password')">
+        <input
+          id="password"
+          class="control"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+      </app-form-field>
+
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+  </section>
 </main>

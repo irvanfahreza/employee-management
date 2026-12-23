@@ -4,13 +4,15 @@ import { RouterLink } from '@angular/router';
 import { Employee, EMPLOYEE_GROUPS, EMPLOYEE_STATUSES } from '../../core/models/employee';
 import { EmployeeListState, SortKey } from '../../core/services/employee-list-state';
 import { ToastService } from '../../core/services/toast-service';
+import { Avatar } from '../../shared/components/avatar/avatar';
+import { Icon } from '../../shared/components/icon/icon';
 import { RupiahPipe } from '../../shared/pipes/rupiah-pipe';
 
 const MAX_VISIBLE_PAGES = 5;
 
 @Component({
   selector: 'app-employee-list',
-  imports: [DatePipe, RouterLink, RupiahPipe],
+  imports: [DatePipe, RouterLink, RupiahPipe, Avatar, Icon],
   templateUrl: './employee-list.html',
   styleUrl: './employee-list.scss',
 })
@@ -24,7 +26,6 @@ export class EmployeeList {
   protected readonly columns: { key: SortKey; label: string }[] = [
     { key: 'username', label: 'Username' },
     { key: 'firstName', label: 'Nama' },
-    { key: 'email', label: 'Email' },
     { key: 'birthDate', label: 'Tanggal Lahir' },
     { key: 'basicSalary', label: 'Gaji Pokok' },
     { key: 'status', label: 'Status' },
